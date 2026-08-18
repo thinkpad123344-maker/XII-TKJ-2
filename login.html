@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - XII TKJ 2</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #06184d, #006eff);
+        }
+
+        .login-box {
+            width: 380px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .login-box h1 {
+            color: white;
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .login-box p {
+            color: white;
+        }
+
+        .input-box {
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .input-box label {
+            display: block;
+            color: white;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .input-box input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            border: none;
+            outline: none;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(90deg, #008cff, #7b00ff);
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            transform: scale(1.03);
+        }
+
+        #error {
+            color: #ffdddd;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .back-home {
+            display: inline-block;
+            margin-top: 20px;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body class="login-page">
+
+    <div class="login-box">
+
+        <h1>LOGIN</h1>
+        <p>XII TKJ 2</p>
+        <p>Masukkan nama dan NIK demo</p>
+
+        <form onsubmit="login(event)">
+
+            <div class="input-box">
+                <label>Nama</label>
+                <input
+                    type="text"
+                    id="nama"
+                    placeholder="Masukkan nama"
+                    required
+                >
+            </div>
+
+            <div class="input-box">
+                <label>NIK</label>
+                <input
+                    type="password"
+                    id="nik"
+                    placeholder="Masukkan NIK"
+                    maxlength="16"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-btn">
+                LOGIN
+            </button>
+
+            <p id="error"></p>
+
+        </form>
+
+        <a href="index.html" class="back-home">
+            ← Kembali ke Home
+        </a>
+
+    </div>
+
+
+    <script>
+
+        // ===== DATA 36 SISWA =====
+
+        const siswa = [
+
+            { nama: "Andi", nik: "0000000000000001" },
+            { nama: "Budi", nik: "0000000000000002" },
+            { nama: "Citra", nik: "0000000000000003" },
+            { nama: "Dimas", nik: "0000000000000004" },
+            { nama: "Eka", nik: "0000000000000005" },
+            { nama: "Fajar", nik: "0000000000000006" },
+            { nama: "Gilang", nik: "0000000000000007" },
+            { nama: "Hani", nik: "0000000000000008" },
+            { nama: "Indra", nik: "0000000000000009" },
+            { nama: "Joko", nik: "0000000000000010" },
+            { nama: "Kiki", nik: "0000000000000011" },
+            { nama: "Lala", nik: "0000000000000012" },
+            { nama: "Miko", nik: "0000000000000013" },
+            { nama: "Nanda", nik: "0000000000000014" },
+            { nama: "Oki", nik: "0000000000000015" },
+            { nama: "Putri", nik: "0000000000000016" },
+            { nama: "Raka", nik: "0000000000000017" },
+            { nama: "Sinta", nik: "0000000000000018" },
+            { nama: "Tio", nik: "0000000000000019" },
+            { nama: "Uli", nik: "0000000000000020" },
+            { nama: "Vina", nik: "0000000000000021" },
+            { nama: "Wahyu", nik: "0000000000000022" },
+            { nama: "Yudi", nik: "0000000000000023" },
+            { nama: "Zahra", nik: "0000000000000024" },
+            { nama: "Aldi", nik: "0000000000000025" },
+            { nama: "Bella", nik: "0000000000000026" },
+            { nama: "Deni", nik: "0000000000000027" },
+            { nama: "Rian", nik: "0000000000000028" },
+            { nama: "Sari", nik: "0000000000000029" },
+            { nama: "Reza", nik: "0000000000000030" },
+            { nama: "Nia", nik: "0000000000000031" },
+            { nama: "Arif", nik: "0000000000000032" },
+            { nama: "Intan", nik: "0000000000000033" },
+            { nama: "Bagas", nik: "0000000000000034" },
+            { nama: "rama", nik: "0000000000000035" },
+            { nama: "zahra", nik: "0000000000000036" }
+
+        ];
+
+
+        // ===== PROSES LOGIN =====
+
+        function login(event) {
+
+            event.preventDefault();
+
+            const namaInput =
+                document.getElementById("nama").value.trim();
+
+            const nikInput =
+                document.getElementById("nik").value.trim();
+
+            const siswaDitemukan = siswa.find(function(data) {
+
+                return data.nama.toLowerCase() ===
+                       namaInput.toLowerCase()
+                       &&
+                       data.nik === nikInput;
+
+            });
+
+
+            if (siswaDitemukan) {
+
+                // Simpan nama siswa yang login
+                localStorage.setItem(
+                    "namaSiswa",
+                    siswaDitemukan.nama
+                );
+
+                // Masuk ke Explore
+                window.location.href = "explore.html";
+
+            } else {
+
+                document.getElementById("error").textContent =
+                    "❌ Nama atau NIK salah!";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

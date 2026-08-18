@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Anggota Kelas XII TKJ 2</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+
+        <div class="logo">XII TKJ 2</div>
+
+        <ul class="nav-menu">
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="media-sosial.html">MEDIA-SOSIAL</a></li>
+            <li><a href="kenangan.html">KENANGAN</a></li>
+            <li><a href="struktur.html">STRUKTUR</a></li>
+            <li><a href="anggota.html" class="active">ANGGOTA</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+
+<section class="anggota">
+
+    <h1>ANGGOTA KELAS</h1>
+
+    <div class="garis"></div>
+
+    <p class="anggota-desc">
+        Temukan daftar lengkap anggota kelas XII TKJ 2.
+        Kenali setiap individu yang menjadi bagian dari keluarga
+        kelas kami dan bersama-sama menciptakan kenangan.
+    </p>
+
+
+    <!-- TEMPAT 32 SISWA -->
+    <div class="anggota-container" id="daftarAnggota"></div>
+
+
+    <!-- PAGINATION -->
+    <div class="pagination" id="pagination"></div>
+
+</section>
+
+
+<footer>
+    <p>© 2026 XII TKJ 2 | Class Memories</p>
+</footer>
+
+
+<script>
+
+const siswa = [
+
+    {
+        nama: "Ahmad Rizki",
+        ig: "@gendon_ajah",
+        foto: "foto/anggota1.jpg"
+    },
+
+    {
+        nama: "Adhiananda Wika Adhipraya",
+        ig: "@arkananta_praya",
+        foto: "foto/anggota2.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 3",
+        ig: "@username3",
+        foto: "foto/anggota3.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 4",
+        ig: "@username4",
+        foto: "foto/anggota4.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 5",
+        ig: "@username5",
+        foto: "foto/anggota5.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 6",
+        ig: "@username6",
+        foto: "foto/anggota6.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 7",
+        ig: "@username7",
+        foto: "foto/anggota7.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 8",
+        ig: "@username8",
+        foto: "foto/anggota8.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 9",
+        ig: "@username9",
+        foto: "foto/anggota9.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 10",
+        ig: "@username10",
+        foto: "foto/anggota10.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 11",
+        ig: "@username11",
+        foto: "foto/anggota11.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 12",
+        ig: "@username12",
+        foto: "foto/anggota12.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 13",
+        ig: "@username13",
+        foto: "foto/anggota13.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 14",
+        ig: "@username14",
+        foto: "foto/anggota14.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 15",
+        ig: "@username15",
+        foto: "foto/anggota15.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 16",
+        ig: "@username16",
+        foto: "foto/anggota16.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 17",
+        ig: "@username17",
+        foto: "foto/anggota17.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 18",
+        ig: "@username18",
+        foto: "foto/anggota18.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 19",
+        ig: "@username19",
+        foto: "foto/anggota19.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 20",
+        ig: "@username20",
+        foto: "foto/anggota20.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 21",
+        ig: "@username21",
+        foto: "foto/anggota21.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 22",
+        ig: "@username22",
+        foto: "foto/anggota22.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 23",
+        ig: "@username23",
+        foto: "foto/anggota23.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 24",
+        ig: "@username24",
+        foto: "foto/anggota24.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 25",
+        ig: "@username25",
+        foto: "foto/anggota25.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 26",
+        ig: "@username26",
+        foto: "foto/anggota26.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 27",
+        ig: "@username27",
+        foto: "foto/anggota27.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 28",
+        ig: "@username28",
+        foto: "foto/anggota28.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 29",
+        ig: "@username29",
+        foto: "foto/anggota29.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 30",
+        ig: "@username30",
+        foto: "foto/anggota30.jpg"
+    },
+
+    {
+        nama: "Nama Siswa 31",
+        ig: "@username31",
+        foto: "foto/anggota31.jpg"
+    },
+
+    {
+    nama: "Nama Siswa 32",
+    ig: "@username33",
+    foto: "foto/anggota33.jpg"
+},
+
+{
+    nama: "Nama Siswa 33",
+    ig: "@username34",
+    foto: "foto/anggota34.jpg"
+},
+
+{
+    nama: "Nama Siswa 34",
+    ig: "@username34",
+    foto: "foto/anggota34.jpg"
+},
+
+{
+    nama: "Nama Siswa 35",
+    ig: "@username35",
+    foto: "foto/anggota35.jpg"
+},
+
+{
+    nama: "Nama Siswa 36",
+    ig: "@username36",
+    foto: "foto/anggota36.jpg"
+}
+];
+
+const perHalaman = 6;
+
+let halaman = 1;
+
+const daftar = document.getElementById("daftarAnggota");
+
+const pagination = document.getElementById("pagination");
+
+
+function tampilkanSiswa() {
+
+    daftar.innerHTML = "";
+
+    const mulai = (halaman - 1) * perHalaman;
+
+    const akhir = mulai + perHalaman;
+
+    const data = siswa.slice(mulai, akhir);
+
+
+    data.forEach(function(s) {
+
+        const card = document.createElement("div");
+
+        card.className = "anggota-card";
+
+        card.innerHTML = `
+
+            <img src="${s.foto}" alt="${s.nama}">
+
+            <h2>${s.nama}</h2>
+
+            <p>${s.ig}</p>
+
+        `;
+
+        daftar.appendChild(card);
+
+    });
+
+
+    buatPagination();
+
+}
+
+
+function buatPagination() {
+
+    pagination.innerHTML = "";
+
+    const jumlahHalaman = Math.ceil(
+        siswa.length / perHalaman
+    );
+
+
+    // PREV
+    const prev = document.createElement("button");
+
+    prev.innerText = "Prev";
+
+    prev.disabled = halaman === 1;
+
+    prev.onclick = function() {
+
+        if (halaman > 1) {
+
+            halaman--;
+
+            tampilkanSiswa();
+
+            window.scrollTo(0, 0);
+
+        }
+
+    };
+
+    pagination.appendChild(prev);
+
+
+    // NOMOR HALAMAN
+    for (let i = 1; i <= jumlahHalaman; i++) {
+
+        const tombol = document.createElement("button");
+
+        tombol.innerText = i;
+
+        if (i === halaman) {
+
+            tombol.classList.add("active-page");
+
+        }
+
+
+        tombol.onclick = function() {
+
+            halaman = i;
+
+            tampilkanSiswa();
+
+            window.scrollTo(0, 0);
+
+        };
+
+
+        pagination.appendChild(tombol);
+
+    }
+
+
+    // NEXT
+    const next = document.createElement("button");
+
+    next.innerText = "Next";
+
+    next.disabled = halaman === jumlahHalaman;
+
+    next.onclick = function() {
+
+        if (halaman < jumlahHalaman) {
+
+            halaman++;
+
+            tampilkanSiswa();
+
+            window.scrollTo(0, 0);
+
+        }
+
+    };
+
+    pagination.appendChild(next);
+
+}
+
+
+// TAMPILKAN PERTAMA KALI
+tampilkanSiswa();
+
+</script>
+
+</body>
+</html>

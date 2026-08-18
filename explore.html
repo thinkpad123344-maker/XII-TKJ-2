@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore - XII TKJ 2</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* ===== EXPLORE ===== */
+
+        .explore {
+            min-height: 100vh;
+            padding: 100px 8% 60px;
+            background: linear-gradient(135deg, #071a52, #0066ff);
+            color: white;
+            text-align: center;
+        }
+
+        .explore h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .garis {
+            width: 70px;
+            height: 5px;
+            background: white;
+            margin: 15px auto 30px;
+            border-radius: 10px;
+        }
+
+        .explore-deskripsi {
+            max-width: 750px;
+            margin: auto;
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 50px;
+        }
+
+        /* ===== CONTAINER ===== */
+
+        .explore-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .explore-card {
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        .explore-card h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        /* ===== JADWAL PIKET ===== */
+
+        .jadwal {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .jadwal th,
+        .jadwal td {
+            padding: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .jadwal th {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .jadwal tr:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* ===== VOTING ===== */
+
+        .voting {
+            text-align: left;
+        }
+
+        .calon {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.15);
+            padding: 15px 18px;
+            margin-bottom: 12px;
+            border-radius: 15px;
+        }
+
+        .calon span {
+            font-size: 17px;
+        }
+
+        .vote-btn {
+            border: none;
+            padding: 9px 18px;
+            border-radius: 20px;
+            background: #00d9ff;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .vote-btn:hover {
+            transform: scale(1.05);
+            background: #00bde0;
+        }
+
+        .hasil {
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .hasil-item {
+            margin-bottom: 15px;
+        }
+
+        .progress {
+            width: 100%;
+            height: 10px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: white;
+            transition: 0.5s;
+        }
+
+        .pesan-vote {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* ===== RESPONSIVE ===== */
+
+        @media (max-width: 800px) {
+            .explore-container {
+                grid-template-columns: 1fr;
+            }
+
+            .explore h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<header class="explore-header">
+    <a href="index.html" class="home-btn">HOME</a>
+    <a href="admin.html" class="admin-login-btn">LOGIN ADMIN</a>
+</header>
+
+<body>
+
+<section class="explore">
+
+    <h1>EXPLORE</h1>
+
+    <div class="garis"></div>
+
+    <p class="explore-deskripsi">
+        Temukan jadwal piket kelas dan ikut berpartisipasi
+        dalam voting anggota XII TKJ 2.
+    </p>
+
+    <div class="explore-container">
+
+        <!-- ================= JADWAL PIKET ================= -->
+
+        <div class="explore-card">
+
+            <h2>📅 JADWAL PIKET</h2>
+
+            <table class="jadwal">
+
+                <tr>
+                    <th>Hari</th>
+                    <th>Anggota Piket</th>
+                </tr>
+
+                <tr>
+                    <td>Senin</td>
+                    <td>...............</td>
+                </tr>
+
+                <tr>
+                    <td>Selasa</td>
+                    <td>...............</td>
+                </tr>
+
+                <tr>
+                    <td>Rabu</td>
+                    <td>................</td>
+                </tr>
+
+                <tr>
+                    <td>Kamis</td>
+                    <td>................</td>
+                </tr>
+
+                <tr>
+                    <td>Jumat</td>
+                    <td>................</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+
+        <!-- ================= VOTING ================= -->
+
+        <div class="explore-card">
+
+            <h2>🗳️ VOTING ANGGOTA</h2>
+
+            
+            <div class="calon">
+    <span>👤 Calon 1</span>
+    <button class="vote-btn" onclick="vote('Calon 1', this)">
+        VOTE
+    </button>
+</div>
+
+<div class="calon">
+    <span>👤 Calon 2</span>
+    <button class="vote-btn" onclick="vote('Calon 2', this)">
+    VOTE
+</button>
+</div>
+
+<div class="calon">
+    <span>👤 Calon 3</span>
+    <button class="vote-btn" onclick="vote('Calon 3', this)">
+        VOTE
+    </button>
+</div>
+
+<div class="calon">
+    <span>👤 Calon 4</span>
+    <button class="vote-btn" onclick="vote('Calon 4', this)">
+        VOTE
+    </button>
+</div>
+
+            </div>
+
+            
+                </div>
+
+            </div>
+
+            <p id="pesan" class="pesan-vote"></p>
+        </div>
+
+    </div>
+
+</section>\
+<script>
+function vote(namaCalon, tombol) {
+
+    const sudahVoting =
+        localStorage.getItem("sudahVoting");
+
+    if (sudahVoting) {
+        alert("❌ Kamu sudah melakukan voting!");
+        return;
+    }
+
+    let hasil =
+        JSON.parse(localStorage.getItem("hasilVoting")) || {};
+
+    if (!hasil[namaCalon]) {
+        hasil[namaCalon] = 0;
+    }
+
+    hasil[namaCalon]++;
+
+    localStorage.setItem(
+        "hasilVoting",
+        JSON.stringify(hasil)
+    );
+
+    localStorage.setItem(
+        "sudahVoting",
+        "true"
+    );
+
+    // Membuat tombol yang dipilih menjadi hitam
+    tombol.classList.add("dipilih");
+
+    tombol.innerText = "DIPILIH";
+
+    alert("✅ Kamu memilih " + namaCalon);
+}
+</script>
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Voting - XII TKJ 2</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #061b75, #007bff);
+            min-height: 100vh;
+            padding: 30px;
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-box,
+        .result-box {
+            background: rgba(255,255,255,0.15);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 13px 25px;
+            border: none;
+            border-radius: 10px;
+            background: #00d9ff;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background: #00b7d9;
+        }
+
+        #adminPanel {
+            display: none;
+        }
+
+        .hasil {
+            background: rgba(255,255,255,0.15);
+            margin: 12px 0;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .logout {
+            background: #ff4757;
+        }
+
+        .home {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="index.html" class="home">← HOME</a>
+
+    <div id="loginAdmin" class="login-box">
+
+        <h1>🔐 LOGIN ADMIN</h1>
+
+        <input
+            type="text"
+            id="username"
+            placeholder="Username Admin">
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Password Admin">
+
+        <button onclick="loginAdmin()">
+            LOGIN
+        </button>
+
+        <p id="pesan" style="margin-top:15px;"></p>
+
+    </div>
+
+
+    <div id="adminPanel">
+
+        <h1>📊 HASIL VOTING XII TKJ 2</h1>
+
+        <div class="result-box">
+
+            <h2>Total Voting: <span id="totalVote">0</span></h2>
+
+            <br>
+
+            <div id="hasilVoting"></div>
+
+            <button class="logout" onclick="logout()">
+                LOGOUT
+            </button>
+
+            <button onclick="resetVoting()">
+                RESET VOTING
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function loginAdmin() {
+
+    const username =
+        document.getElementById("username").value;
+
+    const password =
+        document.getElementById("password").value;
+
+    /*
+       GANTI USERNAME DAN PASSWORD DI SINI
+    */
+
+    if (
+        username === "admin" &&
+        password === "12345"
+    ) {
+
+        document.getElementById("loginAdmin").style.display = "none";
+
+        document.getElementById("adminPanel").style.display = "block";
+
+        tampilkanHasil();
+
+    } else {
+
+        document.getElementById("pesan").innerHTML =
+            "❌ Username atau password salah!";
+
+    }
+}
+
+
+function tampilkanHasil() {
+
+    const data =
+        JSON.parse(localStorage.getItem("hasilVoting")) || {};
+
+    let total = 0;
+
+    let html = "";
+
+    for (let nama in data) {
+
+        total += data[nama];
+
+        html += `
+            <div class="hasil">
+                <span>${nama}</span>
+                <strong>${data[nama]} suara</strong>
+            </div>
+        `;
+    }
+
+    document.getElementById("hasilVoting").innerHTML =
+        html || "<p>Belum ada voting.</p>";
+
+    document.getElementById("totalVote").innerText =
+        total;
+}
+
+
+function resetVoting() {
+
+    const yakin =
+        confirm("Yakin ingin menghapus semua hasil voting?");
+
+    if (yakin) {
+
+        localStorage.removeItem("hasilVoting");
+
+        localStorage.removeItem("sudahVoting");
+
+        tampilkanHasil();
+
+        alert("Voting berhasil direset!");
+
+    }
+
+}
+
+
+function logout() {
+
+    document.getElementById("adminPanel").style.display =
+        "none";
+
+    document.getElementById("loginAdmin").style.display =
+        "block";
+
+}
+
+</script>
+
+</body>
+</html>
